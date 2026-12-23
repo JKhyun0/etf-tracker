@@ -12449,3 +12449,78 @@
 2026-12-22,SOXX,TER,"Teradyne, Inc.",2.29,4161734.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-22T09:38:01+00:00
 2026-12-22,SOXX,TSM,Taiwan Semiconductor Manufacturing Company Limited,2.8,3511221.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-22T09:38:01+00:00
 2026-12-22,SOXX,TXN,Texas Instruments Incorporated,3.92,5812964.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-22T09:38:01+00:00
+2026-12-23,SMH,ADI,"Analog Devices, Inc.",4.86,8196125.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,ALAB,"Astera Labs, Inc.",0.99,2535846.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,AMAT,"Applied Materials, Inc.",3.87,7290382.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,AMD,"Advanced Micro Devices, Inc.",6.04,7294966.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,ARM,Arm Holdings plc,0.98,3122262.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,ASML,ASML Holding N.V.,4.58,1978142.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,AVGO,Broadcom Inc.,7.5,11878070.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,CDNS,"Cadence Design Systems, Inc.",2.44,4658151.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,INTC,Intel Corporation,3.06,32173257.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,KLAC,KLA Corporation,4.61,18687247.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,LRCX,Lam Research Corporation,3.45,10822218.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,MCHP,Microchip Technology Incorporated,0.84,8050761.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,MPWR,"Monolithic Power Systems, Inc.",1.76,708052.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,MRVL,"Marvell Technology, Inc.",3.84,13562839.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,MU,"Micron Technology, Inc.",4.82,3698554.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,NVDA,NVIDIA Corporation,15.51,67981130.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,NXPI,NXP Semiconductors N.V.,1.51,3426840.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,ON,ON Semiconductor Corporation,0.58,4959084.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,QCOM,QUALCOMM Incorporated,4.42,16225270.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,SKHY,SK hynix Inc.,4.09,19137905.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,SNPS,"Synopsys, Inc.",2.55,3281383.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,STM,STMicroelectronics N.V.,1.04,13701264.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,TER,"Teradyne, Inc.",1.0,2513846.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,TSM,Taiwan Semiconductor Manufacturing Company Limited,9.32,16243854.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SMH,TXN,Texas Instruments Incorporated,6.33,13066593.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,ADI,"Analog Devices, Inc.",4.59,396941.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,ALAB,"Astera Labs, Inc.",2.14,282881.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,AMAT,"Applied Materials, Inc.",3.24,313646.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,AMD,"Advanced Micro Devices, Inc.",4.93,305162.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,ARM,Arm Holdings plc,1.46,237099.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,ASML,ASML Holding N.V.,3.83,84784.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,AVGO,Broadcom Inc.,11.95,970235.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,COHR,Coherent Corp.,2.95,319501.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,ENTG,"Entegris, Inc.",1.26,249171.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,INTC,Intel Corporation,2.97,1605514.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,KLAC,KLA Corporation,3.94,819012.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,LRCX,Lam Research Corporation,2.96,476643.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,LSCC,Lattice Semiconductor Corporation,1.35,231567.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,MCHP,Microchip Technology Incorporated,1.8,885540.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,MPWR,"Monolithic Power Systems, Inc.",3.89,80284.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,MRVL,"Marvell Technology, Inc.",3.75,678838.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,MU,"Micron Technology, Inc.",7.62,299907.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,NVDA,NVIDIA Corporation,8.69,1952887.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,NXPI,NXP Semiconductors N.V.,3.54,411224.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,ON,ON Semiconductor Corporation,1.44,634837.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,Q,"Qnity Electronics, Inc.",1.24,341302.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,QCOM,QUALCOMM Incorporated,4.48,842864.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,TER,"Teradyne, Inc.",1.97,254970.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,TSM,Taiwan Semiconductor Manufacturing Company Limited,3.87,346024.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXQ,TXN,Texas Instruments Incorporated,5.21,550938.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,ADI,"Analog Devices, Inc.",3.93,4513678.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,ALAB,"Astera Labs, Inc.",1.96,3701888.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,AMAT,"Applied Materials, Inc.",3.58,4768666.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,AMD,"Advanced Micro Devices, Inc.",8.82,7394734.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,ASML,ASML Holding N.V.,1.56,467830.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,AVGO,Broadcom Inc.,9.21,9754659.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,CBRS,Cerebras Systems Inc.,1.22,3654690.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,CRDO,Credo Technology Group Holding Ltd,1.04,4381614.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,ENTG,"Entegris, Inc.",1.46,3934967.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,INTC,Intel Corporation,7.47,53426770.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,KLAC,KLA Corporation,3.77,10838757.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,LRCX,Lam Research Corporation,3.61,7984752.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,MCHP,Microchip Technology Incorporated,2.13,13858137.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,MPWR,"Monolithic Power Systems, Inc.",4.35,1202038.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,MRVL,"Marvell Technology, Inc.",4.51,10910501.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,MTSI,"MACOM Technology Solutions Holdings, Inc.",1.15,1832831.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,MU,"Micron Technology, Inc.",8.66,4581258.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,NVDA,NVIDIA Corporation,6.93,20737228.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,NXPI,NXP Semiconductors N.V.,4.09,6351839.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,ON,ON Semiconductor Corporation,1.68,10017074.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,QCOM,QUALCOMM Incorporated,3.61,9263711.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,SKHY,SK hynix Inc.,2.98,9611402.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,TER,"Teradyne, Inc.",2.3,3984764.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,TSM,Taiwan Semiconductor Manufacturing Company Limited,2.84,3361791.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
+2026-12-23,SOXX,TXN,Texas Instruments Incorporated,3.93,5565614.0,,"stockanalysis.com (백업 소스, 운용사 EOD 데이터 재게시)",2026-12-23T09:15:07+00:00
