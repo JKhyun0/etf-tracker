@@ -1,0 +1,75 @@
+name: Market Morning Report
+
+on:
+  schedule:
+    # GitHub 예약은 수 시간씩 늦게 시작되는 일이 잦아 여러 번 걸어 둡니다.
+    # 먼저 도착한 실행이 한국시간 06:20까지 기다렸다 수집하고, 나머지는 스스로 종료합니다.
+    - cron: "23 10,12,14,17,19,21 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "리포트 종류"
+        type: choice
+        options: [auto, daily, weekly]
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-report
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 실행 시각 확인 및 대기
+        id: gate
+        run: python market_report.py gate
+      - name: 라이브러리 설치
+        if: steps.gate.outputs.go == 'yes'
+        run: pip install pykrx yfinance pandas requests
+      - name: 데이터 수집과 리포트 생성
+        if: steps.gate.outputs.go == 'yes'
+        env:
+          KRX_ID: ${{ secrets.KRX_ID }}
+          KRX_PW: ${{ secrets.KRX_PW }}
+          MODE: ${{ inputs.mode || 'auto' }}
+        run: python market_report.py collect
+      - name: 결과 저장
+        if: always() && steps.gate.outputs.go == 'yes'
+        run: |
+          git config user.name "market-report-bot"
+          git config user.email "actions@github.com"
+          mkdir -p data/market && git add data/market
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: market report $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main
+          git push
+
+  notify:
+    needs: collect
+    if: needs.collect.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install requests
+      - name: 텔레그램 전송
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python market_report.py notify
