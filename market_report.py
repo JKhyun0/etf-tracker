@@ -4,7 +4,7 @@
 
   1. 국내 거래대금 급증 종목     (KRX 정보데이터시스템, pykrx)
   2. 미국 섹터 ETF 성과          (Yahoo Finance)
-  3. 미국 52주 신고가, 장중 고가 (Yahoo Finance / 종목·시총·섹터는 Nasdaq)
+  3. 미국 52주 신고가, 장중 고가 (Yahoo Finance, 종목 목록은 Nasdaq이 예비)
   4. 국내 52주 신고가, 종가      (KRX)
 
 화~금 아침은 일간, 토요일 아침은 주간 종합입니다.
@@ -15,6 +15,7 @@ import glob
 import html
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -43,6 +44,11 @@ US_SECTOR = {"Technology": "기술", "Finance": "금융", "Health Care": "헬스
              "Industrials": "산업재", "Energy": "에너지", "Utilities": "유틸리티",
              "Real Estate": "부동산", "Basic Materials": "소재",
              "Telecommunications": "통신", "Miscellaneous": "기타"}
+
+YAHOO_SECTOR = {"Technology": "기술", "Financial Services": "금융", "Healthcare": "헬스케어",
+                "Consumer Cyclical": "경기소비재", "Consumer Defensive": "필수소비재",
+                "Industrials": "산업재", "Energy": "에너지", "Utilities": "유틸리티",
+                "Real Estate": "부동산", "Basic Materials": "소재", "Communication Services": "커뮤니케이션"}
 
 
 def now():
@@ -265,27 +271,70 @@ def kr_highs(close, value, info, week, mode):
 
 
 # ── 미국 ─────────────────────────────────────────────
-def us_universe():
+def yahoo_rows():
+    """Yahoo 종목 검색으로 시총 기준 이상 미국 상장 종목을 섹터별로 받는다."""
+    import yfinance as yf
+    Q = yf.EquityQuery
+    rows = []
+    for sector in YAHOO_SECTOR:
+        q = Q("and", [Q("eq", ["region", "us"]),
+                      Q("is-in", ["exchange", "NMS", "NYQ", "NGM", "NCM", "ASE"]),
+                      Q("eq", ["sector", sector]),
+                      Q("gte", ["intradaymarketcap", US_MIN_CAP])])
+        off, total = 0, 1
+        while off < total:
+            for k in range(3):
+                try:
+                    r = yf.screen(q, offset=off, size=250, sortField="intradaymarketcap", sortAsc=False)
+                    break
+                except Exception:
+                    if k == 2:
+                        raise
+                    time.sleep(10 * (k + 1))
+            quotes, total = r.get("quotes") or [], int(r.get("total") or 0)
+            for x in quotes:
+                sym = x.get("symbol") or ""
+                if x.get("quoteType", "EQUITY") == "EQUITY" and not re.search(r"-(P[A-Z]?|W[ST]?|UN?|RI?)$", sym):
+                    rows.append({"symbol": sym, "name": x.get("longName") or x.get("shortName") or sym,
+                                 "marketCap": x.get("marketCap"), "sector": sector})
+            if not quotes:
+                break
+            off += len(quotes)
+            time.sleep(1)
+    return rows
+
+
+def nasdaq_rows():
     import requests
-    path = os.path.join(DIR, "us_universe.json")
     ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                         "(KHTML, like Gecko) Chrome/130.0 Safari/537.36",
           "Accept": "application/json, text/plain, */*"}
-    try:
-        r = requests.get("https://api.nasdaq.com/api/screener/stocks"
-                         "?tableonly=true&limit=25&download=true", headers=ua, timeout=60)
-        r.raise_for_status()
-        uni = parse_universe(r.json()["data"]["rows"])
-        if len(uni) < 300:
-            raise RuntimeError(f"종목 수 부족: {len(uni)}")
-        save(path, {"date": now().date().isoformat(), "rows": uni})
-        return uni
-    except Exception as e:
-        old = load(path)
-        if not old:
-            raise
-        print(f"[경고] Nasdaq 종목 목록 실패({e}) → {old['date']} 목록 사용")
-        return old["rows"]
+    r = requests.get("https://api.nasdaq.com/api/screener/stocks"
+                     "?tableonly=true&limit=25&download=true", headers=ua, timeout=30)
+    r.raise_for_status()
+    return r.json()["data"]["rows"]
+
+
+def us_universe():
+    """종목 목록: Yahoo → Nasdaq → 마지막으로 성공한 목록 순으로 시도."""
+    path = os.path.join(DIR, "us_universe.json")
+    fails = []
+    for name, get in (("Yahoo", yahoo_rows), ("Nasdaq", nasdaq_rows)):
+        try:
+            uni = parse_universe(get())
+            if len(uni) < 300:
+                raise RuntimeError(f"종목 수 부족: {len(uni)}")
+            save(path, {"date": now().date().isoformat(), "source": name, "rows": uni})
+            print(f"[미국] 종목 목록 {len(uni)}개 ({name})")
+            return uni
+        except Exception as e:
+            print(f"[경고] {name} 종목 목록 실패: {e}", flush=True)
+            fails.append(f"{name}: {str(e)[:80]}")
+    old = load(path)
+    if not old:
+        raise RuntimeError("종목 목록을 받지 못함 (" + " / ".join(fails) + ")")
+    print(f"[경고] {old['date']} 목록 사용")
+    return old["rows"]
 
 
 def parse_universe(rows):
@@ -304,7 +353,7 @@ def parse_universe(rows):
         seen.add(short)
         out[sym.replace("/", "-").replace(".", "-")] = {
             "name": short.strip(" ,"), "cap": cap,
-            "sector": US_SECTOR.get((x.get("sector") or "").strip(), "기타")}
+            "sector": {**US_SECTOR, **YAHOO_SECTOR}.get((x.get("sector") or "").strip(), "기타")}
     return out
 
 
@@ -492,6 +541,8 @@ def collect():
     save(REPORT, rep)
     with open(os.path.join(BASE, "market_template.html"), encoding="utf-8") as f:
         page = f.read()
+    if (load(os.path.join(DIR, "us_universe.json")) or {}).get("source") != "Nasdaq":
+        page = re.sub(r', 미국 종목·시총·섹터 Nasdaq <a href="[^"]+">Stock Screener</a>', "", page)
     data = json.dumps(rep, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     with open(os.path.join(DIR, "report.html"), "w", encoding="utf-8") as f:
         f.write(page.replace('id="data">null<', f'id="data">{data}<', 1))
@@ -549,7 +600,7 @@ def message(rep):
         L.append("\n⚠️ " + e(x)[:200])
     if PAGE_URL.startswith("http"):
         L += ["", f'👉 <a href="{PAGE_URL}">이유·그래프까지 보기</a>']
-    L.append("<i>출처: KRX, Yahoo Finance, Nasdaq</i>")
+    L.append("<i>출처: KRX, Yahoo Finance</i>")
     return "\n".join(L)
 
 
