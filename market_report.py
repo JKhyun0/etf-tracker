@@ -4,8 +4,9 @@
 
   1. 국내 거래대금 급증 종목     (KRX 정보데이터시스템, pykrx)
   2. 미국 섹터 ETF 성과          (Yahoo Finance)
-  3. 미국 52주 신고가, 장중 고가 (Yahoo Finance, 종목 목록은 Nasdaq이 예비)
-  4. 국내 52주 신고가, 종가      (KRX)
+  3. 국내 섹터 ETF 성과          (네이버 금융, KRX가 예비 / 30분봉은 Yahoo Finance)
+  4. 미국 52주 신고가, 장중 고가 (Yahoo Finance, 종목 목록은 Nasdaq이 예비)
+  5. 국내 52주 신고가, 종가      (KRX)
 
 화~금 아침은 일간, 토요일 아침은 주간 종합입니다.
 필요 Secrets: KRX_ID, KRX_PW, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
@@ -39,6 +40,18 @@ KST = dt.timezone(dt.timedelta(hours=9))
 ETFS = [("XLC", "커뮤니케이션"), ("XLE", "에너지"), ("XLI", "산업재"), ("XLF", "금융"),
         ("XLRE", "부동산"), ("XLV", "헬스케어"), ("XLU", "유틸리티"), ("XLB", "소재"),
         ("XLY", "경기소비재"), ("XLP", "필수소비재"), ("XLK", "기술")]
+# 국내 섹터 ETF: (종목코드, 섹터, ETF 이름). 줄을 더하거나 빼면 리포트에 그대로 반영됩니다.
+KR_ETFS = [("091160", "반도체", "KODEX 반도체"), ("305720", "2차전지", "KODEX 2차전지산업"),
+           ("091180", "자동차", "KODEX 자동차"), ("466920", "조선", "SOL 조선TOP3플러스"),
+           ("449450", "방산", "PLUS K방산"), ("421320", "우주항공", "PLUS 우주항공"),
+           ("434730", "원자력", "HANARO 원자력iSelect"),
+           ("487240", "전력기기", "KODEX AI전력핵심설비"), ("445290", "로봇", "KODEX 로봇액티브"),
+           ("244580", "바이오", "KODEX 바이오"), ("091170", "은행", "KODEX 은행"),
+           ("102970", "증권", "KODEX 증권"), ("140700", "보험", "KODEX 보험"),
+           ("117700", "건설", "KODEX 건설"), ("117680", "철강", "KODEX 철강"),
+           ("117460", "에너지화학", "KODEX 에너지화학"), ("228790", "화장품", "TIGER 화장품"),
+           ("157490", "소프트웨어", "TIGER 소프트웨어"), ("300950", "게임", "KODEX 게임산업"),
+           ("266360", "K콘텐츠", "KODEX K콘텐츠"), ("266410", "필수소비재", "KODEX 필수소비재")]
 US_SECTOR = {"Technology": "기술", "Finance": "금융", "Health Care": "헬스케어",
              "Consumer Discretionary": "경기소비재", "Consumer Staples": "필수소비재",
              "Industrials": "산업재", "Energy": "에너지", "Utilities": "유틸리티",
@@ -419,9 +432,9 @@ def us_highs(high, close, uni, week, mode):
     return out
 
 
-def etf_rows(close, intra, week):
+def etf_rows(close, intra, week, etfs=ETFS):
     rows = []
-    for t, name in ETFS:
+    for t, name in etfs:
         if t not in close or close[t].dropna().empty:
             continue
         s = close[t].dropna()
@@ -442,6 +455,9 @@ def etf_rows(close, intra, week):
                     day -= 1
         base = back(d - dt.timedelta(days=7)) if len(week) == 1 else round(period_chg(s, week), 1)
         x = intra[t].dropna() if intra is not None and t in intra else s.iloc[-5:]
+        x = x[[i[:8] <= last for i in x.index]]
+        if x.empty or x.index[-1][:8] != last:   # 30분봉이 덜 왔으면 일봉으로 대체
+            x = s.iloc[-5:]
         days = sorted({i[:8] for i in x.index})[-5:]
         x = x[[i[:8] in days for i in x.index]]
         prev = s[s.index < days[0]]
@@ -452,6 +468,43 @@ def etf_rows(close, intra, week):
                      "m3line": thin(s[s.index >= months(3).strftime("%Y%m%d")])})
     rows.sort(key=lambda r: -r["w1"])
     return rows
+
+
+def kr_etf(week, mode):
+    """국내 섹터 ETF. 수정주가 기준 일봉, 분배금 재투자는 반영하지 않는다."""
+    import pandas as pd
+    from pykrx import stock
+    start = (dt.datetime.strptime(week[-1], "%Y%m%d") - dt.timedelta(days=430)).strftime("%Y%m%d")
+    cols, lost = {}, []
+    for code, sector, name in KR_ETFS:
+        for get in (stock.get_market_ohlcv_by_date, stock.get_etf_ohlcv_by_date):
+            try:
+                c = get(start, week[-1], code)["종가"]
+                c = c[c > 0].astype(float)
+                if len(c) and c.index[-1].strftime("%Y%m%d") == week[-1]:
+                    c.index = [x.strftime("%Y%m%d") for x in c.index]
+                    cols[code] = c
+                    break
+            except Exception as e:
+                print(f"[경고] {name} 시세 실패: {e}")
+            time.sleep(0.5)
+        else:
+            lost.append(name)
+        time.sleep(0.3)
+    if not cols:
+        raise RuntimeError("시세를 받지 못했습니다.")
+    try:
+        intra = yf_get([c + ".KS" for c in cols], period="5d", interval="30m")["Close"]
+        intra.columns = [c[:-3] for c in intra.columns]
+        intra.index = [x.strftime("%Y%m%d%H%M") for x in intra.index.tz_convert("Asia/Seoul")]
+    except Exception as e:
+        print(f"[경고] 국내 ETF 30분봉 실패, 일봉으로 대체: {e}")
+        intra = None
+    rows = etf_rows(pd.DataFrame(cols).sort_index(), intra, week, [(c, n) for c, n, _ in KR_ETFS])
+    full = {c: n for c, _, n in KR_ETFS}
+    for x in rows:
+        x["etf"] = full[x["code"]]
+    return rows, (["국내 섹터 ETF 시세 누락: " + ", ".join(lost)] if lost else [])
 
 
 # ── 수집 ─────────────────────────────────────────────
@@ -467,7 +520,12 @@ def us_collect(n, mode):
     warn = []
     start = (n.date() - dt.timedelta(days=430)).isoformat()
     names = [t for t, _ in ETFS]
+    from zoneinfo import ZoneInfo
+    ny = n.astimezone(ZoneInfo("America/New_York"))
+    # 미국장 마감 전에 실행하면 아직 끝나지 않은 당일 봉은 뺀다
+    cut = (ny.date() if (ny.hour, ny.minute) >= (16, 5) else ny.date() - dt.timedelta(days=1)).strftime("%Y%m%d")
     etf = ymd_index(yf_get(names, start=start)["Close"]).dropna(how="all")
+    etf = etf[etf.index <= cut]
     week = pick_week(list(etf.index), mode)
     try:
         intra = yf_get(names, period="5d", interval="30m")["Close"]
@@ -516,6 +574,13 @@ def collect():
                      "surge": {"count": len(surge), "sectors": sector_summary(surge), "rows": surge[:SURGE_MAX]},
                      "high": {"count": len(highs), "sectors": sector_summary(highs), "cards": highs[:CARDS[mode]]}}
         print(f"[국내] {week[-1]} 급증 {len(surge)} · 신고가 {len(highs)}")
+        try:
+            rep["kr"]["etf"], warn = kr_etf(week, mode)
+            rep["errors"] += warn
+            print(f"[국내] 섹터 ETF {len(rep['kr']['etf'])}개")
+        except Exception as e:
+            traceback.print_exc()
+            rep["errors"].append(f"국내 섹터 ETF 수집 실패: {e}")
     except Exception as e:
         rep["errors"].append(f"국내 데이터 수집 실패: {e}")
     for k in range(3):
@@ -583,13 +648,14 @@ def message(rep):
         for r in s["rows"][:6]:
             tag = "신규상장" if r["ipo"] else f"평소 {r['x']:g}배"
             L.append(f"  {e(r['name'])} {pct(r['chg'])} · {won(r['value'])} · {tag}")
-    if us:
-        k = "w1" if wk else "d1"
-        rows = sorted(us["etf"], key=lambda r: -r[k])
-        L += ["", f"<b>2. 미국 섹터 ETF</b> ({span(us['days'])}, {'주간' if wk else '일간'})"]
-        L.append("  강세 " + " · ".join(f"{r['name']} {pct(r[k])}" for r in rows[:3]))
-        L.append("  약세 " + " · ".join(f"{r['name']} {pct(r[k])}" for r in rows[:-4:-1]))
-    for no, title, d, key in ((3, "미국 52주 신고가", us, "code"), (4, "국내 52주 신고가", kr, "name")):
+    for no, title, d in ((2, "미국 섹터 ETF", us), (3, "국내 섹터 ETF", kr)):
+        if d and d.get("etf"):
+            k, m = ("w1" if wk else "d1"), (3 if no == 2 else 5)
+            rows = sorted(d["etf"], key=lambda r: -r[k])
+            L += ["", f"<b>{no}. {title}</b> ({span(d['days'])}, {'주간' if wk else '일간'})"]
+            L.append("  강세 " + " · ".join(f"{r['name']} {pct(r[k])}" for r in rows[:m]))
+            L.append("  약세 " + " · ".join(f"{r['name']} {pct(r[k])}" for r in rows[::-1][:m]))
+    for no, title, d, key in ((4, "미국 52주 신고가", us, "code"), (5, "국내 52주 신고가", kr, "name")):
         if d and d.get("high"):
             h = d["high"]
             L += ["", f"<b>{no}. {title}</b> ({span(d['days'])}) {h['count']}종목"]
@@ -600,7 +666,7 @@ def message(rep):
         L.append("\n⚠️ " + e(x)[:200])
     if PAGE_URL.startswith("http"):
         L += ["", f'👉 <a href="{PAGE_URL}">이유·그래프까지 보기</a>']
-    L.append("<i>출처: KRX, Yahoo Finance</i>")
+    L.append("<i>출처: KRX, 네이버 금융, Yahoo Finance</i>")
     return "\n".join(L)
 
 
