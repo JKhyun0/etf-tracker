@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>아침 시장 리포트</title>
-<meta name="claude:search" content="한국과 미국 증시를 매일 아침 정리하는 시장 리포트. 거래대금 급증 종목, 미국 섹터 ETF 성과, 미국과 국내 52주 신고가 종목을 표, 작은 그래프, 카드로 보여주고 움직인 이유를 한 줄씩 적는다. 토요일에는 주간 종합이다.">
+<meta name="claude:search" content="한국과 미국 증시를 매일 아침 정리하는 시장 리포트. 거래대금 급증 종목, 미국과 국내 섹터 ETF 성과, 미국과 국내 52주 신고가 종목을 표, 작은 그래프, 카드로 보여주고 움직인 이유를 한 줄씩 적는다. 토요일에는 주간 종합이다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#151514);--ink:light-dark(#1d1c1a,#f0efeb);--mute:light-dark(#696761,#aaa79f);--card:light-dark(#f1f0ec,#23221f);--line:light-dark(#e0ded8,#393733);--up:light-dark(#c23434,#ff8078);--dn:light-dark(#2465bd,#7fb2ff);--spark:light-dark(#4a3aa7,#a99cff)}
@@ -50,15 +50,17 @@ const cards=(h,days,m)=>`<div class="cards">${h.cards.map(r=>{const k=m+':'+r.co
 if(D){const W=D.mode=='weekly',K=D.kr,U=D.us,R=D.rules;let o='';
 $('ttl').textContent=N.headline||(W?'주간 시장 종합':'아침 시장 리포트');
 $('sub').textContent=`${W?'주간 종합':'일간'} · ${K?'국내 '+span(K.days):''}${K&&U?' · ':''}${U?'미국 '+span(U.days):''} · ${D.generated} 수집`;
-o+=`<nav><a href="#surge">거래대금 급증</a><a href="#etf">섹터 ETF</a><a href="#us">미국 신고가</a><a href="#kr">국내 신고가</a></nav>`;
+o+=`<nav><a href="#surge">거래대금 급증</a><a href="#etf">미국 섹터 ETF</a><a href="#kretf">국내 섹터 ETF</a><a href="#us">미국 신고가</a><a href="#kr">국내 신고가</a></nav>`;
 for(const[d,l]of[[K,'국내'],[U,'미국']])if(d?.stale)o+=`<div class="note">${l} 시장은 새 거래일 자료가 없어 ${wd(d.days.at(-1))} 기준입니다.</div>`;
 if(D.errors.length)o+=`<div class="err">${D.errors.map(e).join('<br>')}</div>`;
-if(K){const s=K.surge;o+=`<h2 id="surge">거래대금 급증 ${s.count}종목</h2><p class="m">하루 ${won(R.surge_min)} 이상이면서 직전 20거래일 평균의 ${R.surge_x}배 이상, 또는 신규상장 첫날${s.count>s.rows.length?` · 거래대금 상위 ${s.rows.length}종목 표시`:''}</p>${note('surge')}${sec(s.sectors,6)}
+if(K){const s=K.surge;o+=`<h2 id="surge">1. 거래대금 급증 ${s.count}종목</h2><p class="m">하루 ${won(R.surge_min)} 이상이면서 직전 20거래일 평균의 ${R.surge_x}배 이상, 또는 신규상장 첫날${s.count>s.rows.length?` · 거래대금 상위 ${s.rows.length}종목 표시`:''}</p>${note('surge')}${sec(s.sectors,6)}
 ${s.count?`<table class="s"><thead><tr><th>종목<th>시장·섹터<th>걸린 날<th class="n">${W?'포착일 종가 대비':'등락'}<th class="n">${W?'주간 ':''}거래대금<th>이유 한 줄</tr></thead><tbody>${s.rows.map(r=>`<tr><td><b>${e(r.name)}</b> <small>${r.size}</small><td>${r.market} · ${e(r.sector)}<td>${r.days.map(wd).join(' ')} <small>${r.ipo?'신규상장':'평소 '+r.x+'배'}</small><td class="n">${pc(r.chg)}<td class="n">${won(r.value)}<td class="why">${why('KR:'+r.code)}</tr>`).join('')}</tbody></table>`:''}`}
-if(U){o+=`<h2 id="etf">미국 섹터 ETF 성과</h2><p class="m">종가 기준, 배당 제외. 점선은 5거래일 그래프의 시작 직전 종가</p>${note('etf')}<table class="e"><thead><tr><th>섹터<th class="n">1W<th class="n">1M<th class="n">3M<th class="n">YTD<th>최근 5거래일<th>3개월</tr></thead><tbody>${U.etf.map(r=>`<tr><td><b>${r.name}</b> <small>${r.code} · 1일 ${pc(r.d1)}</small><td class="n" data-l="1W">${pc(r.w1)}<td class="n" data-l="1M">${pc(r.m1)}<td class="n" data-l="3M">${pc(r.m3)}<td class="n" data-l="YTD">${pc(r.ytd)}<td class="g">${spark(r.week,r.w1<0?'var(--dn)':'var(--up)',r.base,46,r.name+' 최근 5거래일')}<td class="g">${spark(r.m3line,r.m3<0?'var(--dn)':'var(--up)',null,46,r.name+' 최근 3개월')}</tr>`).join('')}</tbody></table>`;
-if(U.high)o+=`<h2 id="us">미국 52주 신고가 ${U.high.count}종목</h2><p class="m">장중 고가 기준, 시총 ${usd(R.us_cap)} 이상 ${U.high.universe}종목 중 · 카드는 시총 순</p>${note('us')}${sec(U.high.sectors,12)}${cards(U.high,U.days,'US')}`}
-if(K)o+=`<h2 id="kr">국내 52주 신고가 ${K.high.count}종목</h2><p class="m">종가 기준, 시총 ${won(R.kr_cap)} 이상 · 카드는 시총 순</p>${note('kr')}${sec(K.high.sectors,8)}${cards(K.high,K.days,'KR')}`;
-o+=`<p class="m" style="margin-top:44px">출처: KRX 정보데이터시스템 <a href="https://data.krx.co.kr">data.krx.co.kr</a>${K?` (${wd(K.days.at(-1))} 기준)`:''}, Yahoo Finance <a href="https://finance.yahoo.com">finance.yahoo.com</a>${U?` (${wd(U.days.at(-1))} 기준)`:''}, 미국 종목·시총·섹터 Nasdaq <a href="https://www.nasdaq.com/market-activity/stocks/screener">Stock Screener</a>. 이유는 각 줄에 적힌 기사 기준이며, 투자 권유가 아닙니다.</p>`;
+const etf=(id,t,rows)=>`<h2 id="${id}">${t}</h2><p class="m">종가 기준, 분배금 제외 · 1W 수익률 순 · 점선은 5거래일 그래프의 시작 직전 종가</p>${note(id)}<table class="e"><thead><tr><th>섹터<th class="n">1W<th class="n">1M<th class="n">3M<th class="n">YTD<th>최근 5거래일<th>3개월</tr></thead><tbody>${rows.map(r=>`<tr><td><b>${e(r.name)}</b> <small>${e(r.etf||r.code)} · 1일 ${pc(r.d1)}</small><td class="n" data-l="1W">${pc(r.w1)}<td class="n" data-l="1M">${pc(r.m1)}<td class="n" data-l="3M">${pc(r.m3)}<td class="n" data-l="YTD">${pc(r.ytd)}<td class="g">${spark(r.week,r.w1<0?'var(--dn)':'var(--up)',r.base,46,r.name+' 최근 5거래일')}<td class="g">${spark(r.m3line,r.m3<0?'var(--dn)':'var(--up)',null,46,r.name+' 최근 3개월')}</tr>`).join('')}</tbody></table>`;
+if(U?.etf)o+=etf('etf','2. 미국 섹터 ETF 성과',U.etf);
+if(K?.etf)o+=etf('kretf','3. 국내 섹터 ETF 성과',K.etf);
+if(U){if(U.high)o+=`<h2 id="us">4. 미국 52주 신고가 ${U.high.count}종목</h2><p class="m">장중 고가 기준, 시총 ${usd(R.us_cap)} 이상 ${U.high.universe}종목 중 · 카드는 시총 순</p>${note('us')}${sec(U.high.sectors,12)}${cards(U.high,U.days,'US')}`}
+if(K)o+=`<h2 id="kr">5. 국내 52주 신고가 ${K.high.count}종목</h2><p class="m">종가 기준, 시총 ${won(R.kr_cap)} 이상 · 카드는 시총 순</p>${note('kr')}${sec(K.high.sectors,8)}${cards(K.high,K.days,'KR')}`;
+o+=`<p class="m" style="margin-top:44px">출처: KRX 정보데이터시스템 <a href="https://data.krx.co.kr">data.krx.co.kr</a>${K?` (${wd(K.days.at(-1))} 기준)`:''}${K?.etf?', 국내 ETF 시세 네이버 금융 <a href="https://finance.naver.com/sise/etf.naver">finance.naver.com</a>':''}, Yahoo Finance <a href="https://finance.yahoo.com">finance.yahoo.com</a>${U?` (${wd(U.days.at(-1))} 기준)`:''}, 미국 종목·시총·섹터 Nasdaq <a href="https://www.nasdaq.com/market-activity/stocks/screener">Stock Screener</a>. 이유는 각 줄에 적힌 기사 기준이며, 투자 권유가 아닙니다.</p>`;
 $('out').innerHTML=o}
 }
 </script></body></html>
